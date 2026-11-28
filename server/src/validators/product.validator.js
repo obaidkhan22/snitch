@@ -1,6 +1,6 @@
 import { body, validationResult } from "express-validator";
 
-const productValidator = [
+export const createProductValidator = [
   body("title")
     .exists()
     .withMessage("Title is required")
@@ -69,4 +69,4 @@ const productValidator = [
   },
 ];
 
-export default productValidator;
+export default createProductValidator;
