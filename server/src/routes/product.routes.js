@@ -1,6 +1,9 @@
 import { Router } from "express";
 import { authenticate } from "../middlewares/auth.middleware.js";
-import { createProduct } from "../controllers/product.controller.js";
+import {
+  createProduct,
+  getAllProducts,
+} from "../controllers/product.controller.js";
 import upload from "../config/multer.js";
 import { createProductValidator } from "../validators/product.validator.js";
 
@@ -26,4 +29,12 @@ router.post(
   createProduct,
 );
 
+/**
+ *
+ * @endpoint //api/products
+ * @access //users
+ *
+ */
+
+router.get("/", authenticate, getAllProducts);
 export default router;
