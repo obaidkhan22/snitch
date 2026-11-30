@@ -41,7 +41,7 @@ export const createProductValidator = [
     .isIn(["AFG", "USD"])
     .withMessage("Currency must be either AFG or USD"),
 
-  body("sizes.*.sizes")
+  body("sizes.*.size")
     .exists()
     .withMessage("Size must be exist in every entry of sizes array")
     .bail()

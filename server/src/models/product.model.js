@@ -22,7 +22,7 @@ const productSchema = new mongoose.Schema({
       },
     ],
     validate: {
-      validator: (images) => images <= 5,
+      validator: (images) => images.length <= 5,
       message: "A product can have at most 5 images",
     },
   },
