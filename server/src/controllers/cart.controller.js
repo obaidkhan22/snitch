@@ -55,3 +55,16 @@ export const addToCart = async (req, res) => {
     return res.status(500).json({ message: "Internal server error", error });
   }
 };
+
+export const getCart = async (req, res) => {
+  try {
+    const cart =
+      (await Cart.findOne({ user: req.user.userId })) ??
+      (await Cart.create({ user: req.user.userId }));
+    return res
+      .status(200)
+      .json({ message: "Cart data retrived successfully", cart: { cart } });
+  } catch (error) {
+    return res.status(500).json({ message: "Internal server error" });
+  }
+};
