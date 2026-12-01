@@ -6,6 +6,7 @@ import {
 import {
   createProduct,
   getAllProducts,
+  listProduct,
   unlistProduct,
 } from "../controllers/product.controller.js";
 import upload from "../config/multer.js";
@@ -26,13 +27,7 @@ const router = Router();
 router.post(
   "/create",
   authenticate,
-  (req, res, next) => {
-    if (req.user.role !== "seller")
-      return res
-        .status(403)
-        .json({ message: "You don't have the permission to create product" });
-    next();
-  },
+  authenticateSeller,
   upload.array("images"),
   (req, res, next) => {
     req.body?.price && (req.body.price = JSON.parse(req.body.price));
@@ -47,8 +42,17 @@ router.post(
  *
  * @endpoint //api/products
  * @access //users
+ * @description get all published products - users only
  */
 router.get("/", authenticate, getAllProducts);
+
+/**
+ *
+ * @endpoint //api/products/seller
+ * @access //seller
+ * @description get all published and unPublished products - seller only
+ */
+router.get("/seller", authenticate, authenticateSeller, listProduct);
 
 /**
  * @method Get

@@ -85,4 +85,22 @@ export const unlistProductValidator = [
     next();
   },
 ];
+
+export const listProductValidator = [
+  body("id")
+    .exists()
+    .withMessage("Product ID is required")
+    .bail()
+    .isMongoId()
+    .withMessage("Product ID must be a valid ID"),
+  (req, res, next) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty())
+      return res
+        .status(400)
+        .json({ message: "Invalid Product ID", errors: errors.array() });
+    next();
+  },
+];
+
 export default createProductValidator;
