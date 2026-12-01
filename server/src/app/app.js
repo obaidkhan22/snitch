@@ -1,11 +1,12 @@
 import express from "express";
 import userRoutes from "../routes/user.routes.js";
 import cookieParser from "cookie-parser";
-
+import cartRoutes from "../routes/cart.routes.js";
 import productRoutes from "../routes/product.routes.js";
 const app = express();
 app.use(cookieParser());
 app.use(express.json());
 app.use("/api/user", userRoutes);
 app.use("/api/products", productRoutes);
+app.use("/api/cart", cartRoutes);
 export default app;
