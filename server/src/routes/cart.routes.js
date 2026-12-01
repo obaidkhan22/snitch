@@ -23,4 +23,5 @@ router.post("/", authenticate, addToCartValidator, addToCart);
  */
 
 router.get("/", authenticate, getCart);
+
 export default router;

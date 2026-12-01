@@ -53,6 +53,10 @@ const productSchema = new mongoose.Schema({
     ref: "users",
     required: true,
   },
+  isPublished: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const Product = mongoose.model("product", productSchema);

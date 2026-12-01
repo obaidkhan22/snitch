@@ -17,3 +17,11 @@ export const authenticate = (req, res, next) => {
       .json({ message: "Invalid or expired access token." });
   }
 };
+
+export const authenticateSeller = (req, res, next) => {
+  if (req.user.role !== "seller")
+    return res
+      .status(403)
+      .json({ message: "Forbbidon. You cannot perform this action." });
+  next();
+};
